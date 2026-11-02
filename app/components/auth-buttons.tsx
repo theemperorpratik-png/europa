@@ -1,12 +1,12 @@
-
 "use client";
-
+import { Button } from "@/components/ui/button";
 import {
   SignInButton,
   SignUpButton,
   UserButton,
   useAuth,
 } from "@clerk/nextjs";
+import { ModeToggle } from "./mode";
 
 export default function AuthButtons() {
   const { isSignedIn, isLoaded } = useAuth();
@@ -20,16 +20,13 @@ export default function AuthButtons() {
   return (
     <div className="flex items-center gap-3">
       <SignInButton mode="modal">
-        <button className="rounded-md border px-4 py-2">
-          Sign In
-        </button>
+        <Button variant="default">Sign In</Button>
       </SignInButton>
 
       <SignUpButton mode="modal">
-        <button className="rounded-md bg-black px-4 py-2 text-white">
-          Sign Up
-        </button>
+        <Button variant="secondary">Sign Up</Button>
       </SignUpButton>
+      <ModeToggle></ModeToggle>
     </div>
   );
 }
