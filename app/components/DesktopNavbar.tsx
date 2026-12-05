@@ -1,9 +1,10 @@
 import { BellIcon, HomeIcon, UserIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { SignInButton, UserButton } from "@clerk/nextjs";
+import { SignInButton } from "@clerk/nextjs";
 import {ModeToggle} from "./mode";
 import { currentUser } from "@clerk/nextjs/server";
+import UserMenu from "./UserMenu";
 
 async function DesktopNavbar() {
   const user = await currentUser();
@@ -12,7 +13,7 @@ async function DesktopNavbar() {
     <div className="hidden md:flex items-center space-x-4">
       <ModeToggle />
 
-      <Button variant="ghost" className="flex items-center gap-2" render={<Link href="/">
+      <Button nativeButton={false} variant="ghost" className="flex items-center gap-2" render={<Link href="/">
           <HomeIcon className="w-4 h-4" />
           <span className="hidden lg:inline">Home</span>
         </Link>}>
@@ -37,7 +38,7 @@ async function DesktopNavbar() {
             </Link>}>
             
           </Button>
-          <UserButton />
+          <UserMenu />
         </>
       ) : (
         <SignInButton mode="modal">

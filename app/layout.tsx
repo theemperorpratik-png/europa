@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import SheetComponent from "./components/sheet"
 import Navbar from "./components/navbar";
 import Sidebar from "./components/sidebar";
-
+import { Suspense } from "react";
 import {
   ClerkProvider,
   SignedIn,
@@ -47,11 +47,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             disableTransitionOnChange
           >
             <div className="min-h-screen">
-              <Navbar></Navbar>
+              <Suspense fallback={null}>
+                <Navbar />
+              </Suspense>
               <main className="py-8">
                 <div className="max-w-7xl mx-auto px-4">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div className="hidden lg:block lg:col-span-3"><Sidebar /></div>
+                    <div className="hidden lg:block lg:col-span-3">
+                      <Suspense fallback={null}>
+                        <Sidebar />
+                      </Suspense>
+                    </div>
                     <div className="lg:col-span-9">{children}</div>
                   </div>
                 </div>
