@@ -9,18 +9,22 @@ import {
   SunIcon,
   UserIcon,
 } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button"; // Imported buttonVariants
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
-import { useAuth, SignInButton, SignOutButton } from "@clerk/nextjs";
+import { useAuth, useUser, SignInButton, SignOutButton } from "@clerk/nextjs";
 import { useTheme } from "next-themes";
 import Link from "next/link";
-import { cn } from "@/lib/utils"; // Imported for combining layout styles cleanly
+import { cn } from "@/lib/utils";
 
 function MobileNavbar() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const { isSignedIn } = useAuth();
+  const { user } = useUser();
   const { theme, setTheme } = useTheme();
+
+  const profileUsername =
+    user?.username ?? user?.emailAddresses[0]?.emailAddress.split("@")[0];
 
   return (
     <div className="flex md:hidden items-center space-x-2">
@@ -36,7 +40,6 @@ function MobileNavbar() {
       </Button>
 
       <Sheet open={showMobileMenu} onOpenChange={setShowMobileMenu}>
-        {/* FIX 1: SheetTrigger uses the render prop pointing to your Button element */}
         <SheetTrigger
           render={
             <Button variant="ghost" size="icon">
@@ -49,7 +52,6 @@ function MobileNavbar() {
             <SheetTitle>Menu</SheetTitle>
           </SheetHeader>
           <nav className="flex flex-col space-y-4 mt-6">
-            {/* FIX 2: Links use standard buttonVariants styling instead of being wrapped by a Button */}
             <Link
               href="/"
               className={cn(
@@ -74,7 +76,7 @@ function MobileNavbar() {
                   Notifications
                 </Link>
                 <Link
-                  href="/profile"
+                  href={`/profile/${profileUsername}`}
                   className={cn(
                     buttonVariants({ variant: "ghost" }),
                     "flex items-center gap-3 justify-start"
